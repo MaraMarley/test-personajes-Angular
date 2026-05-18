@@ -1,0 +1,38 @@
+<div class="container mt-5">
+  <h2 class="mb-4">Personajes</h2>
+
+  <input
+    type="text"
+    class="form-control mb-3"
+    placeholder="Buscar por nombre..."
+    [(ngModel)]="nombreFiltro"
+    (input)="aplicarFiltros()" />
+
+  <select
+    class="form-control mb-4"
+    [(ngModel)]="casaFiltro"
+    (change)="aplicarFiltros()">
+    <option value>Todas las casas</option>
+    <option value="Gryffindor">Gryffindor</option>
+    <option value="Hufflepuff">Hufflepuff</option>
+    <option value="Ravenclaw">Ravenclaw</option>
+    <option value="Slytherin">Slytherin</option>
+  </select>
+
+  <div class="grid-container">
+    <div class="card-wrapper" *ngFor="let a of personajesFiltrados">
+      <div class="card">
+        <img
+          [src]="a.image || 'assets/img/sinFoto.png'"
+          class="card-img-top"
+          [alt]="a.name"
+          (error)="onImageError($event)" />
+
+        <div class="card-body">
+          <h5 class="card-title">{{ a.name }}</h5>
+          <p class="card-text">{{ a.house || "Sin casa" }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
